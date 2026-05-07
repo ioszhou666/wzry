@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王者荣耀 - 英雄介绍与最新资讯</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #0a0a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #1a1a3e 60%, #0a0a2e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(180, 100, 255, 0.08) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1;
+            letter-spacing: 12px;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            color: #c0a0e0;
+            margin-top: 20px;
+            z-index: 1;
+            letter-spacing: 6px;
+        }
+
+        .hero .subtitle {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 10px;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
+        .hero .version-badge {
+            margin-top: 30px;
+            padding: 8px 24px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            color: #ffd700;
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #bbb;
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a1a3e, #2d1b4e);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .label {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* News Section */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .news-item {
+            background: linear-gradient(135deg, #1a1a3e, #2d1b4e);
+            padding: 20px 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .news-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .news-item .tag {
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+
+        .news-item .tag.hot { background: #ff4444; color: #fff; }
+        .news-item .tag.update { background: #4488ff; color: #fff; }
+        .news-item .tag.event { background: #44bb44; color: #fff; }
+        .news-item .tag.activity { background: #ff8800; color: #fff; }
+
+        .news-item .news-title {
+            flex: 1;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .news-item .news-date {
+            color: #666;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        /* Heroes Section */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #1a1a3e, #2d1b4e);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+        }
+
+        .hero-card .hero-avatar {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .hero-card .hero-avatar .role-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .role-tag.assassin { background: #ff4444; color: #fff; }
+        .role-tag.mage { background: #8844ff; color: #fff; }
+        .role-tag.warrior { background: #ff8800; color: #fff; }
+        .role-tag.marksman { background: #44bb44; color: #fff; }
+        .role-tag.tank { background: #4488ff; color: #fff; }
+        .role-tag.support { background: #ff66aa; color: #fff; }
+
+        .hero-card .hero-info {
+            padding: 20px;
+        }
+
+        .hero-card h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .hero-card .hero-title {
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            color: #aaa;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .hero-card .hero-skills {
+            margin-top: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card .skill-tag {
+            padding: 3px 8px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: #ffd700;
+        }
+
+        /* Roles Section */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, #1a1a3e, #2d1b4e);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+        }
+
+        .role-card .role-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .role-card h3 {
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #050510;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        footer p {
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        footer .links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ffd700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+                letter-spacing: 6px;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 0.78rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .news-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .news-item .news-date {
+                margin-left: 0;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Season Section */
+        .season-banner {
+            background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .season-banner h3 {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .season-banner p {
+            color: #bbb;
+            font-size: 1rem;
+        }
+
+        .season-banner .season-date {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于</a></li>
+            <li><a href="#news">最新资讯</a></li>
+            <li><a href="#roles">职业定位</a></li>
+            <li><a href="#heroes">热门英雄</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>王者荣耀</h1>
+        <p>团队成就更多</p>
+        <p class="subtitle">Honor of Kings — 全球最受欢迎的 MOBA 手游</p>
+        <div class="version-badge">S43 赛季「陌上相逢」· 版本 8.2.1.9</div>
+    </section>
+
+    <section id="about">
+        <h2>关于王者荣耀</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>《王者荣耀》是由腾讯游戏天美工作室群开发运营的 MOBA 类手机游戏，于 2015 年 11 月 26 日正式公测。游戏以东方幻想为背景，玩家操控各具特色的英雄在王者峡谷中展开 5v5 对决。</p>
+                <p>作为全球最受欢迎的移动端 MOBA 游戏之一，王者荣耀拥有超过 120 位英雄，涵盖刺客、法师、战士、射手、坦克、辅助六大职业定位。游戏以其快节奏的对战、精美的画面和丰富的社交系统吸引了数亿玩家。</p>
+                <p>2026 年 4 月，王者荣耀世界 PC 端正式公测，开启了王者荣耀 IP 的全新篇章。同年 S43 赛季「陌上相逢」带来全新英雄、玩法优化和丰富的福利活动。</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <div class="number">2015</div>
+                    <div class="label">公测年份</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">120+</div>
+                    <div class="label">英雄数量</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">S43</div>
+                    <div class="label">当前赛季</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">2亿+</div>
+                    <div class="label">月活跃玩家</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2>最新资讯</h2>
+
+        <div class="season-banner fade-in">
+            <h3>🏆 S43 赛季「陌上相逢」</h3>
+            <p>2026年3月底开启，4月2日正式上线。全新英雄、英雄调整、全新玩法、系统优化、福利活动全面来袭！</p>
+            <p class="season-date">2026年4月2日 正式上线</p>
+        </div>
+
+        <div class="news-list">
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag update">平衡调整</span>
+                    <span class="news-title">英雄平衡性调整 | 元流之子法师降温</span>
+                </div>
+                <span class="news-date">2026-05-07</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag update">版本更新</span>
+                    <span class="news-title">5月8日版本更新公告</span>
+                </div>
+                <span class="news-date">2026-05-07</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag hot">热门</span>
+                    <span class="news-title">司空震 & 太乙真人源梦皮肤设计大赛「社区热度奖」获奖公示</span>
+                </div>
+                <span class="news-date">2026-05-07</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag activity">活动</span>
+                    <span class="news-title">【奇幻商店】活动开启公告</span>
+                </div>
+                <span class="news-date">2026-04-30</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag hot">热门</span>
+                    <span class="news-title">王者农格测试活动上线，你的专属 WZTI 报告即刻生成！</span>
+                </div>
+                <span class="news-date">2026-04-29</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag activity">活动</span>
+                    <span class="news-title">【蔷薇珍宝阁】活动开启公告</span>
+                </div>
+                <span class="news-date">2026-04-29</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag activity">福利</span>
+                    <span class="news-title">【啊！送史诗皮肤】活动开启，姜子牙新皮肤免费送！</span>
+                </div>
+                <span class="news-date">2026-04-29</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag activity">祈愿</span>
+                    <span class="news-title">【哪吒2祈愿·珍品传说】活动公告</span>
+                </div>
+                <span class="news-date">2026-04-29</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag update">平衡调整</span>
+                    <span class="news-title">英雄平衡性调整 | 孙膑、吕布增强</span>
+                </div>
+                <span class="news-date">2026-04-28</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag update">版本更新</span>
+                    <span class="news-title">4月29日版本更新公告</span>
+                </div>
+                <span class="news-date">2026-04-28</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag hot">重磅</span>
+                    <span class="news-title">王者荣耀世界 PC 端公测 4月10日开启！农友同行，奔赴世界</span>
+                </div>
+                <span class="news-date">2026-04-10</span>
+            </div>
+            <div class="news-item fade-in">
+                <div>
+                    <span class="tag hot">联动</span>
+                    <span class="news-title">王者荣耀 × 王者荣耀世界 联动版本 4月10日上线</span>
+                </div>
+                <span class="news-date">2026-04-10</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="roles">
+        <h2>职业定位</h2>
+        <div class="roles-grid">
+            <div class="role-card fade-in">
+                <div class="role-icon">🗡️</div>
+                <h3>刺客</h3>
+                <p>高爆发、高机动，专切后排。代表英雄：李白、韩信、兰陵王</p>
+            </div>
+            <div class="role-card fade-in">
+                <div class="role-icon">🔮</div>
+                <h3>法师</h3>
+                <p>法术输出核心，控制与爆发兼备。代表英雄：貂蝉、诸葛亮、安琪拉</p>
+            </div>
+            <div class="role-card fade-in">
+                <div class="role-icon">⚔️</div>
+                <h3>战士</h3>
+                <p>能抗能打，边路主力。代表英雄：吕布、关羽、花木兰</p>
+            </div>
+            <div class="role-card fade-in">
+                <div class="role-icon">🏹</div>
+                <h3>射手</h3>
+                <p>持续物理输出核心，后期团战主力。代表英雄：孙尚香、后羿、马可波罗</p>
+            </div>
+            <div class="role-card fade-in">
+                <div class="role-icon">🛡️</div>
+                <h3>坦克</h3>
+                <p>前排抗伤，开团先锋。代表英雄：廉颇、张飞、白起</p>
+            </div>
+            <div class="role-card fade-in">
+                <div class="role-icon">💚</div>
+                <h3>辅助</h3>
+                <p>保护队友，提供视野与控制。代表英雄：蔡文姬、大乔、瑶</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="heroes">
+        <h2>热门英雄</h2>
+        <div class="heroes-grid">
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #4a2a6e);">
+                    🗡️
+                    <span class="role-tag assassin">刺客</span>
+                </div>
+                <div class="hero-info">
+                    <h3>李白</h3>
+                    <div class="hero-title">青莲剑仙</div>
+                    <p>飘逸灵动的刺客型打野，以多段位移和高爆发著称。大招「青莲剑歌」需要解锁四层剑气，释放后无敌且造成巨额伤害。操作上限极高，是无数玩家的信仰英雄。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">将进酒</span>
+                        <span class="skill-tag">神来之笔</span>
+                        <span class="skill-tag">青莲剑歌</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #6a2a8e);">
+                    🔮
+                    <span class="role-tag mage">法师</span>
+                </div>
+                <div class="hero-info">
+                    <h3>貂蝉</h3>
+                    <div class="hero-title">绝世舞姬</div>
+                    <p>灵活飘逸的法师刺客，以真实伤害和吸血能力闻名。被动「语花印」叠加四层后触发爆炸造成真实伤害并减速。二技能「缘·心结」的位移和无敌帧是秀翻全场的核心。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">落·红雨</span>
+                        <span class="skill-tag">缘·心结</span>
+                        <span class="skill-tag">绽·风华</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #8a4a1e);">
+                    ⚔️
+                    <span class="role-tag warrior">战士</span>
+                </div>
+                <div class="hero-info">
+                    <h3>吕布</h3>
+                    <div class="hero-title">战神</div>
+                    <p>边路霸主，拥有真伤和护盾的强力战士。一技能「方天画斩」附魔后普攻造成真实伤害，二技能提供护盾和回血，大招「魔神降世」范围击飞，是团战中的大杀器。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">方天画斩</span>
+                        <span class="skill-tag">贪狼之握</span>
+                        <span class="skill-tag">魔神降世</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #1e6a3e);">
+                    🏹
+                    <span class="role-tag marksman">射手</span>
+                </div>
+                <div class="hero-info">
+                    <h3>孙尚香</h3>
+                    <div class="hero-title">大小姐</div>
+                    <p>高爆发射手，一技能「翻滚突袭」后的强化普攻伤害极高。被动每次普攻减少一技能冷却，让她在团战中灵活输出。后期装备成型后一炮一个脆皮，是射手位的热门选择。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">翻滚突袭</span>
+                        <span class="skill-tag">红莲爆弹</span>
+                        <span class="skill-tag">究极弩炮</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #1e4a6e);">
+                    🛡️
+                    <span class="role-tag tank">坦克</span>
+                </div>
+                <div class="hero-info">
+                    <h3>廉颇</h3>
+                    <div class="hero-title">正义爆轰</div>
+                    <p>顶级坦克，拥有霸体、免伤、多段控制。被动「勇士之魂」提供霸体和减伤，一技能击飞，二技能减速加护盾，大招三段砸地击飞。开团能力极强，是团队最可靠的前排。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">爆裂冲撞</span>
+                        <span class="skill-tag">激情迸发</span>
+                        <span class="skill-tag">天崩地裂</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #6a2a5e);">
+                    💚
+                    <span class="role-tag support">辅助</span>
+                </div>
+                <div class="hero-info">
+                    <h3>蔡文姬</h3>
+                    <div class="hero-title">天籁弦音</div>
+                    <p>最强奶妈辅助，拥有群体回血和范围控制。被动受到伤害时加速回血，一技能群体治疗，二技能弹射眩晕，大招高额单体回血加双抗。是保后排和持续作战的利器。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">思无邪</span>
+                        <span class="skill-tag">胡笳乐</span>
+                        <span class="skill-tag">忘忧曲</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #8a6a1e);">
+                    ⚡
+                    <span class="role-tag assassin">刺客</span>
+                </div>
+                <div class="hero-info">
+                    <h3>孙悟空</h3>
+                    <div class="hero-title">齐天大圣</div>
+                    <p>简单粗暴的刺客打野，被动每次释放技能后强化普攻，暴击伤害极高。一技能抵挡技能加无敌，二技能位移，大招范围击飞。后期三棒一个脆皮，是低分段和高分段都热门的打野。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">护身咒</span>
+                        <span class="skill-tag">斗战冲锋</span>
+                        <span class="skill-tag">如意金箍</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card fade-in">
+                <div class="hero-avatar" style="background: linear-gradient(135deg, #2a1a4e, #2a4a6e);">
+                    🔮
+                    <span class="role-tag mage">法师</span>
+                </div>
+                <div class="hero-info">
+                    <h3>诸葛亮</h3>
+                    <div class="hero-title">绝代智谋</div>
+                    <p>高机动性法师，被动「策谋之刻」叠满五层后释放法球自动攻击。一技能三颗法球，二技能三段位移，大招「元气弹」锁定残血敌人，击杀后立即刷新冷却，是收割战场的利器。</p>
+                    <div class="hero-skills">
+                        <span class="skill-tag">东风破袭</span>
+                        <span class="skill-tag">时空穿梭</span>
+                        <span class="skill-tag">元气弹</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>王者荣耀 介绍页面 | 仅供学习参考</p>
+        <p>王者荣耀 &copy; 腾讯游戏 天美工作室群</p>
+        <div class="links">
+            <a href="https://pvp.qq.com" target="_blank">官方网站</a>
+            <a href="https://pvp.qq.com/m/m201706/newsList.shtml" target="_blank">最新资讯</a>
+            <a href="https://pvp.qq.com/web201605/herolist.shtml" target="_blank">英雄列表</a>
+            <a href="https://pvp.qq.com/ingame/" target="_blank">游戏下载</a>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
